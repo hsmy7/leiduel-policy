@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1115">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="《雷阶对决》隐私政策：静书工作室说明访客账号、昵称、对局数据与本地存储的使用规则及您的权利。">
+  <title>雷阶对决 隐私政策</title>
+  <style>
+    :root {
+      --ink: #0b1115;
+      --ink-soft: #111b21;
+      --paper: #f4eddc;
+      --paper-soft: rgba(244, 237, 220, .76);
+      --muted: #a7b0aa;
+      --line: rgba(244, 237, 220, .16);
+      --gold: #e0b36f;
+      --gold-soft: rgba(224, 179, 111, .12);
+      --teal: #7fb7b2;
+      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      color: var(--paper);
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(57, 112, 118, .28), transparent 68%),
+        radial-gradient(640px 360px at 100% 100%, rgba(224, 179, 111, .08), transparent 70%),
+        var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.86;
+      word-break: break-word;
+    }
+    a { color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    a:hover { color: #f7d59c; }
+    a:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; border-radius: 4px; }
+    .page { width: min(100%, 820px); margin: 0 auto; padding: 0 20px 56px; }
+    header.hero { padding: 56px 0 28px; border-bottom: 1px solid var(--line); }
+    .seal {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--teal); font-size: 12px; letter-spacing: .28em;
+    }
+    .seal::before { content: ""; width: 24px; height: 24px; border: 1px solid currentColor; border-radius: 50%; box-shadow: inset 0 0 0 5px var(--ink), inset 0 0 0 6px currentColor; }
+    h1 { margin: 16px 0 8px; font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 6vw, 42px); line-height: 1.3; letter-spacing: .06em; color: var(--paper); }
+    .subtitle { margin: 0; color: var(--muted); font-size: 13px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; color: var(--muted); font-size: 12px; }
+    .meta b { color: var(--paper-soft); font-weight: 500; }
+    .box {
+      margin: 26px 0; padding: 20px 20px 18px;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: linear-gradient(180deg, rgba(244, 237, 220, .055), rgba(244, 237, 220, .02));
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .18);
+    }
+    .box--lead { border-color: rgba(224, 179, 111, .28); background: linear-gradient(180deg, rgba(224, 179, 111, .09), rgba(244, 237, 220, .02)); }
+    .box h2 { margin-top: 0; }
+    .box p { margin: 0 0 8px; color: var(--paper-soft); }
+    .box p:last-child { margin-bottom: 0; }
+    .points { margin: 0; padding: 0; list-style: none; counter-reset: point; }
+    .points li { position: relative; margin: 0 0 9px; padding-left: 28px; color: var(--paper-soft); }
+    .points li:last-child { margin-bottom: 0; }
+    .points li::before {
+      counter-increment: point; content: counter(point, cjk-ideographic);
+      position: absolute; left: 0; top: 1px; color: var(--gold);
+      width: 19px; height: 19px; border: 1px solid rgba(224, 179, 111, .42); border-radius: 50%;
+      font: 11px/17px var(--serif); text-align: center;
+    }
+    .points strong { color: var(--paper); font-weight: 600; }
+    .toc { margin: 24px 0 8px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: rgba(17, 27, 33, .6); }
+    .toc strong { display: block; margin-bottom: 8px; color: var(--paper); font-family: var(--serif); font-size: 15px; letter-spacing: .12em; }
+    .toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+    .toc li { counter-increment: toc; font-size: 13px; line-height: 1.9; }
+    .toc li::before { content: counter(toc, decimal-leading-zero) "  "; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .toc a { color: var(--paper-soft); text-decoration: none; }
+    .toc a:hover { color: var(--gold); text-decoration: underline; }
+    main section { padding-top: 12px; scroll-margin-top: 16px; }
+    h2 {
+      margin: 34px 0 12px; padding-left: 14px; border-left: 2px solid var(--gold);
+      font-family: var(--serif); font-weight: 600; font-size: 20px; line-height: 1.45; letter-spacing: .04em; color: var(--paper);
+    }
+    h3 { margin: 20px 0 6px; font-size: 15px; font-weight: 600; color: var(--teal); letter-spacing: .02em; }
+    p { margin: 0 0 10px; color: var(--paper-soft); }
+    ul, ol { margin: 6px 0 12px; padding-left: 1.35em; color: var(--paper-soft); }
+    li { margin: 4px 0; }
+    li::marker { color: var(--gold); }
+    strong { color: var(--paper); font-weight: 600; }
+    .note { color: var(--muted); font-size: 12px; line-height: 1.8; }
+    code { padding: 1px 5px; border: 1px solid var(--line); border-radius: 5px; background: rgba(0, 0, 0, .22); font: 12px/1.7 ui-monospace, "SFMono-Regular", Consolas, monospace; color: var(--paper-soft); word-break: break-all; }
+    .tag { display: inline-block; margin: 0 6px 4px 0; padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    table { width: 100%; margin: 10px 0 14px; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--paper); font-weight: 600; background: rgba(244, 237, 220, .045); white-space: nowrap; }
+    td { color: var(--paper-soft); }
+    .contact { display: grid; gap: 8px; margin-top: 12px; }
+    .contact div { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(244, 237, 220, .025); }
+    .contact span:first-child { min-width: 72px; color: var(--muted); font-size: 13px; }
+    .contact span:last-child { color: var(--paper); }
+    footer { margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.9; }
+    footer p { color: var(--muted); font-size: 12px; }
+    @media (max-width: 560px) {
+      body { font-size: 14.5px; }
+      .page { padding: 0 16px 44px; }
+      header.hero { padding-top: 38px; }
+      .toc ol { grid-template-columns: 1fr; }
+      .box { padding: 17px 16px 15px; }
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      tr { margin-bottom: 10px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      td { border: 0; border-bottom: 1px solid var(--line); }
+      td:last-child { border-bottom: 0; }
+      td::before { content: attr(data-label); display: block; margin-bottom: 2px; color: var(--muted); font-size: 12px; }
+      th[scope="row"] { display: block; border: 0; border-bottom: 1px solid var(--line); background: rgba(244, 237, 220, .045); white-space: normal; }
+    }
+    @media print {
+      body { background: #fff; color: #111; font-size: 11pt; }
+      .page { max-width: none; padding: 0; }
+      .toc { display: none; }
+      .box, .contact div, tr, td, th { background: transparent !important; box-shadow: none !important; border-color: #bbb !important; }
+      p, li, td, .box p, .points strong, th, strong, .meta, .subtitle, footer, footer p, .note { color: #111 !important; }
+      h2 { color: #111; border-left-color: #8a5a00; }
+      h3, .seal, li::marker { color: #555 !important; }
+      a { color: #111; }
+      section { break-inside: avoid-page; }
+      h2 { break-after: avoid-page; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <span class="seal">静书工作室</span>
+      <h1>雷阶对决 隐私政策</h1>
+      <p class="subtitle">原创新手友好型双人实时猜拳策略游戏 · 隐私与个人信息保护说明</p>
+      <div class="meta">
+        <span>版本：<b>v1.0</b></span>
+        <span>更新日期：<b>2026年12月17日</b></span>
+        <span>生效日期：<b>2026年12月17日</b></span>
+      </div>
+    </header>
+
+    <div class="box box--lead" role="note" aria-label="政策要点">
+      <p>欢迎来到《雷阶对决》！<strong>【静书工作室】</strong>是本游戏的运营者。我们按照《中华人民共和国个人信息保护法》《中华人民共和国网络安全法》等法律法规处理您的个人信息，坚持<strong>只收集运行游戏所必需的信息</strong>，不把游戏数据用于广告画像或出售。</p>
+      <p>本政策适用于《雷阶对决》网页 / H5 版本及未来在 TapTap 等平台提供的同一游戏版本。请您在使用前仔细阅读，<strong>特别是加粗、带下划线或表格式说明的内容</strong>。本政策是游戏条款的一部分，但不会限制您依法享有的权利。</p>
+    </div>
+
+    <div class="box" aria-label="核心要点">
+      <h2 style="margin-bottom:10px">核心要点</h2>
+      <ol class="points">
+        <li><strong>无需手机号、邮箱或实名认证即可游玩。</strong>首次进入时，服务器会为您自动创建一个<strong>访客账号</strong>；您可以使用系统随机昵称，也可以自行填写 1–12 个字符的昵称。我们不会要求您绑定手机号、邮箱、身份证件或支付账户。</li>
+        <li><strong>我们只保存参与游戏所需的数据：</strong>访客账号标识、昵称、经哈希处理的登录令牌、账号创建时间、对局统计与最近对局记录；对局中的选牌、埋雷、锁定、位置与结果由服务器实时处理，以完成匹配、结算与断线重连。</li>
+        <li><strong>不做与游戏无关的事：</strong>我们不收集您的通讯录、短信、通话记录、精确或粗略位置、相册 / 相机 / 麦克风内容、已安装应用列表，不要求支付，也没有接入第三方广告、统计或崩溃分析 SDK。代码不主动加载广告脚本或向广告服务发起请求；仅预留了 TapTap 宿主官方 Banner 适配位（<code>createBannerAd</code>），<strong>尚未配置正式商业广告单元、未开通商业广告投放</strong>。普通浏览器中该位置只显示无广告内容的占位；未来如启用商业广告，会先更新本政策并依法取得同意。</li>
+        <li><strong>选择授权的内容：</strong>仅在 TapTap 宿主提供头像 / 昵称能力且您主动授权时，我们才读取宿主返回的昵称与头像地址，<strong>仅缓存在本机，不上传至我们的服务器</strong>，也不读取您的访问令牌。您可以在 TapTap 设置中撤回授权。</li>
+        <li><strong>您可以随时查阅、更正或删除信息：</strong>应用内支持修改昵称；如需访问、导出或注销账号并删除，可通过本政策底部的邮箱联系我们，我们将在 <strong>15 个工作日内</strong>核验并处理（法律另有规定或技术备份轮换的除外）。</li>
+        <li><strong>未成年人请由监护人陪同阅读：</strong>未满 14 周岁的未成年人使用本游戏前，应取得父母或其他监护人的同意。</li>
+      </ol>
+    </div>
+
+    <nav class="toc" aria-label="目录">
+      <strong>目录</strong>
+      <ol>
+        <li><a href="#s1">我们收集哪些信息</a></li>
+        <li><a href="#s2">我们如何使用信息</a></li>
+        <li><a href="#s3">设备权限与本地存储</a></li>
+        <li><a href="#s4">第三方 SDK 与信息共享</a></li>
+        <li><a href="#s5">存储地点与安全保护</a></li>
+        <li><a href="#s6">保存期限与删除</a></li>
+        <li><a href="#s7">您的权利与行使方式</a></li>
+        <li><a href="#s8">未成年人保护</a></li>
+        <li><a href="#s9">政策更新与通知</a></li>
+        <li><a href="#s10">联系我们</a></li>
+        <li><a href="#s11">其他说明</a></li>
+        <li><a href="#s12">定义与附表：数据清单</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section id="s1" aria-labelledby="h-s1">
+        <h2 id="h-s1">一、我们收集哪些信息</h2>
+        <p>我们遵循<strong>最小必要原则</strong>，仅处理以下与您使用本游戏直接相关的信息。您拒绝提供选填信息，不影响基础游玩。</p>
+
+        <h3>1. 访客账号与身份信息（游玩所必需）</h3>
+        <ul>
+          <li><strong>访客账号标识（随机生成）：</strong>首次连接时由服务器生成，用于区分玩家、保存战绩和恢复会话，不与您的真实身份、手机号或第三方账号关联。</li>
+          <li><strong>昵称：</strong>省略时由服务端随机分配默认昵称；您主动填写时，我们仅保留去除控制 / 不可见字符、首尾空白后的 1–12 个字符结果，超出长度的原始输入不会被保存。昵称会在对局和战绩中向对手展示，请勿填写真实姓名、联系方式等个人信息。</li>
+          <li><strong>登录令牌摘要：</strong>服务器为访客账号签发随机令牌；服务端仅保存该令牌的 SHA-256 哈希值，用于校验会话，无法由摘要还原原始令牌。明文令牌只在本机发给您的浏览器用于恢复登录。</li>
+          <li><strong>账号创建时间、统计与最近对局：</strong>创建时间、累计场次 / 胜 / 负 / 平，以及最近 12 条对局记录（对局标识、时间、对手昵称、胜负结果、终局原因、双方位置、回合数）。服务器另保留最近最多 2000 个已处理对局标识，仅用于防止同一结算被重复入账。这些是游戏服务记录，不是用户画像。</li>
+        </ul>
+        <p class="note">昵称仅经过技术性规范（去除控制 / 不可见字符、首尾空白与长度校验），不包含自动敏感词过滤。您不得设置违反法律法规、公序良俗或令人不适的昵称；如我们收到有效通知并核验，可对违规昵称进行遮挡、重置或删除，或依法限制相关功能。</p>
+
+        <h3>2. 对局过程中产生的信息（提供游戏所必需）</h3>
+        <p>为实时同步并在服务器端权威判定，服务器会临时处理您的匹配请求、房间 / 对局标识、手牌选择、是否锁定、埋雷位置、棋盘位置、回合计时、结果、认输与掉线 / 重连状态。牌局进行期间这些信息保存在服务器运行内存中，于房间结束后释放；结算后的结果按上条写入战绩。新手教学不写入真实战绩；与灯客的对局仍按真实规则结算，仅将真人玩家的胜负计入其本人战绩，不为人机创建账号。</p>
+        <p class="note">我们不提供自由聊天、语音或上传自定义图片功能，因此不会收集您主动发布的聊天内容或相册内容。对手只能看到游戏规则允许公开的昵称、出牌 / 埋雷的可公开状态和结算信息；手牌与未引爆的雷在规则规定时点前不会向对手披露。</p>
+
+        <h3>3. 设备与网络信息（数量最少且主要用于连通与安全）</h3>
+        <ul>
+          <li><strong>网络通信的必要信息：</strong>您访问服务时，浏览器或宿主会自动发送 IP 地址、User-Agent、请求时间、请求路径及 WebSocket 连接握手信息，这是建立连接所必需的。我们的游戏服务端当前<strong>不将上述信息写入业务数据库，也未集成独立的第三方流量统计或广告跟踪工具</strong>。在出现错误时，服务端运行日志可能记录异常堆栈、对局标识等技术信息，仅用于排查故障，不用于识别或营销。</li>
+          <li><strong>部署环境日志：</strong>未来正式上线若使用反向代理、云服务或内容分发网络，为保障可用性与网络安全，相关服务可能按行业惯例记录访问 IP、时间、状态码等短期日志；我们将把日志用于可用性、故障排查、防攻击与法律合规，设置合理的访问权限与保留期限，不出售或用于广告。</li>
+          <li><strong>本地存储：</strong>为了保持登录状态与新手引导进度，浏览器本地存储保存少量必要信息，详见第三条及文末数据清单。我们<strong>不使用 Cookie 进行广告追踪</strong>。</li>
+        </ul>
+
+        <h3>4. TapTap 宿主提供的可选资料（需您主动授权）</h3>
+        <p>当本游戏运行在提供身份能力的 TapTap 宿主中时，首页会显示一个可选的授权入口。仅在您主动点击并授权后，我们才通过宿主接口读取其返回的 <strong>昵称与头像 URL</strong>，用于在首页和结算界面展示您的身份。该资料只缓存在您本机的 <code>leiduel.tap-profile.v1</code> 中，<strong>不会上传到我们的服务器</strong>；我们不会读取或保存 TapTap 的访问令牌。在不提供该能力的浏览器中，页面不会请求授权，将使用默认昵称或昵称首字头像。</p>
+        <p class="note">TapTap 客户端 / 宿主本身为运行平台，其对系统权限、设备标识、账号与日志的处理由 TapTap（上海艾特加）/ 心动及其关联方独立决定，适用其自身的隐私政策，不属于我们收集的范围。我们建议您在 TapTap 隐私设置中管理授权。</p>
+
+        <h3>5. 我们不会收集的信息</h3>
+        <p>本游戏不会收集或请求您的手机号、电子邮箱（仅当您主动发邮件联系我们时才会看到发件地址）、真实姓名、身份证号、银行卡或支付信息、生物识别信息、精确或粗略地理位置、通讯录、短信、通话记录、日历、相册 / 相机 / 麦克风、蓝牙、已安装应用列表、广告标识符（OAID / IDFA 等）或剪贴板内容。我们也不进行自动化决策或个性化推荐。</p>
+      </section>
+
+      <section id="s2" aria-labelledby="h-s2">
+        <h2 id="h-s2">二、我们如何使用信息</h2>
+        <p>我们仅为下列目的处理信息，并在必要范围内使用；超出下列目的使用前将另行告知并依法取得同意：</p>
+        <table>
+          <thead><tr><th scope="col">处理目的</th><th scope="col">使用的信息</th><th scope="col">处理依据</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-label="处理目的">创建访客账号、恢复会话、修改昵称</th><td data-label="使用的信息">账号标识、昵称、令牌摘要、账号创建时间</td><td data-label="处理依据">为订立和履行您主动请求的在线游戏服务合同所必需</td></tr>
+            <tr><th scope="row" data-label="处理目的">快速匹配、房间对战、出牌与埋雷结算、超时 / 认输 / 断线重连处理</th><td data-label="使用的信息">房间与对局标识、选牌、锁定状态、雷位、位置、计时、对局结果</td><td data-label="处理依据">履行游戏服务合同所必需</td></tr>
+            <tr><th scope="row" data-label="处理目的">显示胜 / 负 / 和场次与最近战绩、处理重复上报</th><td data-label="使用的信息">累计统计、最近 12 条对局记录、对局处理标识</td><td data-label="处理依据">履行游戏服务合同所必需</td></tr>
+            <tr><th scope="row" data-label="处理目的">保障服务稳定、排查错误、防范攻击与滥用</th><td data-label="使用的信息">必要的网络连接信息、运行错误日志、匿名技术统计（如有）</td><td data-label="处理依据">维护网络与产品安全的必要措施；履行法定义务</td></tr>
+            <tr><th scope="row" data-label="处理目的">在宿主中展示可选昵称与头像</th><td data-label="使用的信息">TapTap 宿主经您授权后返回的昵称、头像 URL（仅本机缓存）</td><td data-label="处理依据">您的单独授权同意；可随时撤回</td></tr>
+            <tr><th scope="row" data-label="处理目的">响应您的查阅、更正、删除、注销与投诉请求</th><td data-label="使用的信息">您来信提供的邮箱、账号标识及为核验身份所必需的信息</td><td data-label="处理依据">履行个人信息保护法定义务；您的请求</td></tr>
+          </tbody>
+        </table>
+        <p><strong>我们不会：</strong>将您的信息出售、出租给任何第三方；将信息用于本政策未载明的其他目的；基于您的对局数据进行广告定向、用户画像或自动化决策。若未来确需用于新目的，将依法重新取得您的同意。</p>
+      </section>
+
+      <section id="s3" aria-labelledby="h-s3">
+        <h2 id="h-s3">三、设备权限与本地存储</h2>
+        <p><strong>我们不申请系统敏感权限。</strong>网页 / H5 运行所需的仅是浏览器自身的网络通信与本地存储能力。若宿主需要展示原生授权按钮，授权动作发生在 TapTap 客户端内，您可以选择拒绝，拒绝后仍可正常游玩。</p>
+        <p>为记住会话与引导进度，我们在浏览器的 <code>localStorage</code> 中保存以下键值（不发送到第三方，可在浏览器 / 宿主设置中清除，或在应用 / 浏览器中删除站点数据）：</p>
+        <ul>
+          <li><code>leiduel.session.v1</code>：恢复访客会话所需的令牌与账号信息；</li>
+          <li><code>leiduel.tutorial.v1</code>：新手教学的进度，用于避免重复教学；</li>
+          <li><code>leiduel.guided.v1</code>：首页引导完成标记，用于确定是否展示首访引导；</li>
+          <li><code>leiduel.tap-profile.v1</code>：仅在您授权后缓存的 TapTap 昵称与头像 URL。</li>
+        </ul>
+        <p class="note">清除本地存储会使本机丢失登录状态与引导进度，但不等于在我们服务器删除了您的访客账号；如需同步删除，请按第七条联系我们。</p>
+      </section>
+
+      <section id="s4" aria-labelledby="h-s4">
+        <h2 id="h-s4">四、第三方 SDK 与信息共享</h2>
+        <h3>1. 当前接入情况</h3>
+        <p>本游戏<strong>未集成任何第三方广告 SDK、统计分析 SDK、推送 SDK 或第三方崩溃采集 SDK</strong>。除下述必要情形外，我们不会向第三方提供您的个人信息。</p>
+        <h3>2. 第三方服务与场景</h3>
+        <table>
+          <thead><tr><th scope="col">第三方 / 场景</th><th scope="col">涉及信息</th><th scope="col">目的与说明</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-label="第三方 / 场景">TapTap 宿主（如适用）</th><td data-label="涉及信息">昵称、头像；官方 Banner 适配可能涉及的信息；平台自身处理的账号、设备与日志信息</td><td data-label="目的与说明">仅在您主动授权后读取昵称 / 头像用于展示；官方 Banner 适配仅调用宿主接口，未配置正式商业广告单元且未开通商业广告投放；平台自身的数据处理适用 TapTap 的隐私政策</td></tr>
+            <tr><th scope="row" data-label="第三方 / 场景">GitHub Pages（政策页面托管）</th><td data-label="涉及信息">您访问本政策页面时浏览器自动发送的 IP、User-Agent 等网络日志</td><td data-label="目的与说明">仅用于向您展示本政策文本；由 GitHub 独立托管其服务器日志，适用 GitHub 隐私声明。游戏正文对局不依赖 GitHub 页面</td></tr>
+            <tr><th scope="row" data-label="第三方 / 场景">云服务 / 反向代理 / 数据库（未来上线时）</th><td data-label="涉及信息">账号、对局统计、网络访问日志</td><td data-label="目的与说明">仅作为受托处理方按我们的指示承载存储、计算与安全防护，受保密与安全约定约束</td></tr>
+          </tbody>
+        </table>
+        <h3>3. 依法披露与业务变动</h3>
+        <ul>
+          <li>根据法律法规、诉讼 / 仲裁或行政、司法机关的合法要求，我们可能必须提供相关信息；我们会审慎核查权限与范围，仅提供依法应当提供的部分。</li>
+          <li>为保护您、他人或公众的人身财产安全，或为调查、阻止骚扰、欺诈、网络攻击等违法活动所必需时，我们可能在必要范围内披露并留存记录。</li>
+          <li>如发生合并、分立、重组、资产转让或类似交易并涉及个人信息转移，我们将告知您接收方的名称、联系方式，并要求其继续受本政策约束；变更处理目的或方式的，将依法重新取得您的同意。</li>
+        </ul>
+        <p>我们<strong>不会出售、出租或非法向境外提供</strong>您的个人信息。除上述情形外，如确需与第三方共享，我们将坚持最小必要、签署相应保密与安全约定，并依法向您告知共享的信息、目的、类型与接收方，必要时取得单独同意。</p>
+      </section>
+
+      <section id="s5" aria-labelledby="h-s5">
+        <h2 id="h-s5">五、存储地点与安全保护</h2>
+        <h3>1. 存储地点</h3>
+        <p>我们计划在<strong>中华人民共和国境内</strong>的服务器和数据库存储您的访客账号、昵称与战绩信息，不向境外提供。当前版本为自托管候选版本，正式部署上线时将确定具体地域与服务商；如未来发生向境外提供个人信息的必要，将先履行告知、取得单独同意及安全评估等法定义务并更新本政策。</p>
+        <h3>2. 安全措施</h3>
+        <ul>
+          <li><strong>传输与账号保护：</strong>正式公开服务使用 HTTPS 加密传输；服务器只保存登录令牌的 SHA-256 摘要，不保存明文令牌；接口对访问者做身份校验，并通过服务器权威逻辑防止客户端篡改牌局结果。</li>
+          <li><strong>访问控制：</strong>仅因运维、开发与故障排查需要且经过授权的人员才能接触数据库；我们要求相关人员遵守保密义务，并采取最小权限、操作审计、敏感配置隔离等管理措施。</li>
+          <li><strong>本地数据提示：</strong>受浏览器能力所限，本机 <code>localStorage</code> 中的会话令牌不是加密保险柜。请妥善保管您的设备与浏览器配置，不要在公共设备上保留登录状态；如发现会话异常，可清除本地数据或联系我们重置。</li>
+          <li><strong>安全事件处置：</strong>如不幸发生或可能发生个人信息泄露、篡改、丢失，我们将立即启动补救与调查，按照法律要求向履行个人信息保护职责的部门报告，并及时告知您事件性质、影响、已采取的措施及您可采取的防护建议。</li>
+        </ul>
+        <p>互联网环境不存在绝对安全。尽管我们采取上述合理措施，仍请您理解并配合共同维护账号与设备安全。</p>
+      </section>
+
+      <section id="s6" aria-labelledby="h-s6">
+        <h2 id="h-s6">六、保存期限与删除</h2>
+        <p>我们仅在实现处理目的所必需的最短期限内保存您的个人信息，法律法规另有规定或为处理争议、配合监管所必需时除外。具体期限如下：</p>
+        <table>
+          <thead><tr><th scope="col">信息类型</th><th scope="col">保存期限</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-label="信息类型">访客账号、昵称、令牌摘要、累计统计与最近 12 条对局记录</th><td data-label="保存期限">自账号创建起，保存至您申请注销账号并由我们完成处理；账号注销后删除或匿名化，法律法规要求留存的另行隔离保存。</td></tr>
+            <tr><th scope="row" data-label="信息类型">已处理对局标识（服务器去重台账，最多 2000 个）</th><td data-label="保存期限">台账仅含随机对局标识，不含账号标识；滚动保留最近最多 2000 个。账号注销后其余标识无法再关联到您，并随整库清理或依法处理而删除。</td></tr>
+            <tr><th scope="row" data-label="信息类型">房间 / 对局内存中的选牌、埋雷、计时等过程状态</th><td data-label="保存期限">对局进行期间及为完成断线重连、结算所需的短时间；房间结束后释放。</td></tr>
+            <tr><th scope="row" data-label="信息类型">服务端运行错误日志、反代 / 云安全访问日志</th><td data-label="保存期限">仅为排查故障、安全审计所必需的短期；无明确安全事件时，访问日志一般不超过 30 日（法律另有要求或安全事件调查需要的除外）。</td></tr>
+            <tr><th scope="row" data-label="信息类型">联系邮箱与来信内容</th><td data-label="保存期限">处理您的请求所必需的期限；处理完毕且无争议后合理期限内删除。</td></tr>
+            <tr><th scope="row" data-label="信息类型">本机 localStorage 数据</th><td data-label="保存期限">保存于您的浏览器 / 设备本地，直至您清除站点数据、卸载宿主或向宿主清除存储；您可随时自行删除。</td></tr>
+          </tbody>
+        </table>
+        <p><strong>注销后的删除：</strong>收到您的有效注销请求并核验身份后，我们将在 <strong>15 个工作日内</strong>删除或匿名化您的访客账号、昵称、会话令牌摘要、累计统计与最近对局记录，使这些信息不可检索、不可访问。上述删除会同步撤销会话，原有令牌失效；对局去重台账仅含随机对局标识、不关联账号，注销后其余标识无法对应到您，按上表滚动保留或随整库清理一并删除。</p>
+        <p><strong>备份与日志：</strong>为防止数据丢失，数据库可能保留加密轮换备份。被删除的数据在备份中会随备份周期自然过期，在过期前不会用于任何业务处理，也不会恢复到生产环境（灾难恢复除外；如恢复，将重新执行删除）。</p>
+      </section>
+
+      <section id="s7" aria-labelledby="h-s7">
+        <h2 id="h-s7">七、您的权利与行使方式</h2>
+        <p>依照《中华人民共和国个人信息保护法》等法律，您对您的个人信息享有以下权利：</p>
+        <ul>
+          <li><strong>查阅、复制：</strong>了解我们是否以及如何处理您的信息，获取账号资料、战绩摘要或副本；</li>
+          <li><strong>更正、补充：</strong>发现信息不准确或不完整时请求更正；应用内可修改昵称，其余可联系我们；</li>
+          <li><strong>删除与注销：</strong>在法定情形下请求删除，或联系我们注销访客账号并删除相关服务数据；</li>
+          <li><strong>撤回同意：</strong>对基于同意的可选处理（如 TapTap 昵称 / 头像授权），您可随时在宿主设置中撤回，或停止使用相应入口；撤回不影响撤回前已进行的处理效力；撤回后我们可能无法继续提供依赖该同意的可选展示；</li>
+          <li><strong>限制或拒绝处理：</strong>除法律另有规定外，您可以拒绝或请求限制对您个人信息的处理；若某项处理是提供核心游戏所必需，拒绝后可能无法继续游玩；</li>
+          <li><strong>要求解释说明</strong>我们的处理规则，并对侵害您个人信息权益的行为向履行个人信息保护职责的部门投诉、举报，或依法向人民法院提起诉讼。</li>
+        </ul>
+        <h3>如何联系我们行使权利</h3>
+        <p>请发送邮件至 <a href="mailto:jingshugzs@163.com?subject=%E3%80%8A%E9%9B%B7%E9%98%B6%E5%AF%B9%E5%86%B3%E3%80%8B%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF%E8%AF%B7%E6%B1%82">jingshugzs@163.com</a>，邮件标题请注明<strong>「雷阶对决 个人信息请求」</strong>，并写明：</p>
+        <ul>
+          <li>请求类型（查阅 / 更正 / 复制 / 删除 / 注销 / 撤回同意 / 限制处理 / 投诉）；</li>
+          <li>您的游戏昵称、访客账号标识（如可见）或大致创建时间、最近游玩时间；</li>
+          <li>便于我们回复的联系邮箱，以及可证明您是该账号使用者的必要信息（仅用于核验身份，请勿发送身份证件、支付信息等与核验无关的敏感材料）。</li>
+        </ul>
+        <p>我们将在收到请求并核验身份后 <strong>15 个工作日内</strong>答复或完成处理。情况复杂需要延长的，将告知原因与合理期限。对于无端重复、超出合理限度或需要过高技术成本的请求，我们可能依据法律收取合理费用或说明无法提供的理由。账号内没有对外的“一键导出 / 一键注销”接口，因此目前通过上述人工渠道办理，我们不会因您行使权利而歧视性对待您。</p>
+      </section>
+
+      <section id="s8" aria-labelledby="h-s8">
+        <h2 id="h-s8">八、未成年人保护</h2>
+        <p>我们高度重视未成年人的个人信息和权益保护。本游戏不收集年龄信息，也不以未成年人为定向对象；若您<strong>未满 14 周岁</strong>，请在父母或其他监护人陪同下阅读本政策，并在使用本游戏、授权展示昵称 / 头像前取得监护人的明确同意。若您为已满 14 周岁未满 18 周岁的未成年人，也建议您在监护人指导下使用并合理安排游戏时间。</p>
+        <p>若监护人发现我们未经同意收集了儿童的昵称或其他信息，请通过 <a href="mailto:jingshugzs@163.com?subject=%E3%80%8A%E9%9B%B7%E9%98%B6%E5%AF%B9%E5%86%B3%E3%80%8B%E6%9C%AA%E6%88%90%E5%B9%B4%E4%BA%BA%E4%BF%A1%E6%81%AF%E8%AF%B7%E6%B1%82">jingshugzs@163.com</a> 联系我们，我们将尽快核对并删除或匿名化相关信息，必要时联系监护人处理账号注销。对于未成年人，我们不会将其信息用于广告营销或违法处理。</p>
+      </section>
+
+      <section id="s9" aria-labelledby="h-s9">
+        <h2 id="h-s9">九、政策更新与通知</h2>
+        <p>我们可能因功能更新、法律法规或监管要求变化、服务提供方式调整而修订本政策。未经您明确同意，我们不会削减您按照本政策所享有的权利。</p>
+        <ul>
+          <li><strong>一般调整：</strong>我们会在本页面更新版本号、更新日期与生效日期，并在游戏首页或引导页以合理方式提示您查阅。</li>
+          <li><strong>重大变更：</strong>如处理目的、方式或个人信息类型改变，新增第三方 SDK 或商业广告、信息共享 / 跨境场景变化、用户权利方式或联系方式发生重大变化、个人信息保护影响评估显示风险显著提高等，我们将以弹窗、页面醒目公告等显著方式通知，并在法律要求时重新征得您的同意；您不同意的，可停止使用并依法请求删除相应信息。</li>
+        </ul>
+        <p>本政策历史版本与更新之日起的适用以页面标注日期为准。请您定期查看本页面及其他游戏内公告。</p>
+      </section>
+
+      <section id="s10" aria-labelledby="h-s10">
+        <h2 id="h-s10">十、联系我们</h2>
+        <p>如对本政策、未成年人信息或个人信息的处理有任何疑问、意见、投诉或权利请求，请通过以下方式联系我们。我们将在合理期限内答复，并保证您可通过 <strong>静书工作室</strong> 的专门邮箱发起联系。</p>
+        <div class="contact">
+          <div><span>运营者</span><span>静书工作室</span></div>
+          <div><span>个人信息保护联系邮箱</span><span><a href="mailto:jingshugzs@163.com">jingshugzs@163.com</a></span></div>
+          <div><span>联系事项</span><span>个人信息查阅、更正、删除、账号注销、撤回同意、未成年人保护、投诉与争议</span></div>
+          <div><span>响应时限</span><span>收到有效请求后 15 个工作日内答复或处理；情况复杂将告知延长理由</span></div>
+          <div><span>政策版本</span><span>v1.0 · 2026-12-17 生效</span></div>
+        </div>
+        <p class="note">若您对我们的答复不满意，或认为我们的个人信息处理行为侵害了您的合法权益，您还可以向网信、公安、市场监管等履行个人信息保护职责的部门投诉、举报，或依法向有管辖权的人民法院提起诉讼。</p>
+      </section>
+
+      <section id="s11" aria-labelledby="h-s11">
+        <h2 id="h-s11">十一、其他说明</h2>
+        <ul>
+          <li><strong>第三方链接：</strong>游戏首页的「隐私政策」入口会在新窗口打开本页面。本页面可能由 GitHub Pages 等静态托管服务承载，打开时您与本页面托管服务之间的网络通信遵循其政策；除此之外，游戏本体不依赖第三方网页资源。</li>
+          <li><strong>广告说明：</strong>本游戏当前未开通商业广告投放，也未接入第三方广告 SDK，不主动加载广告脚本或向广告服务发起请求。代码仅预留 TapTap 宿主官方 Banner 适配位，未配置正式商业广告单元；普通浏览器中对应位置仅为无广告内容的静态占位。若未来正式启用商业或个性化广告，我们会在启用前更新本政策、告知可能涉及的广告标识符 / 设备信息 / 网络信息类型、接收方与用途，并依法提供关闭或拒绝方式。</li>
+          <li><strong>跨境与特殊场景：</strong>本游戏不面向中国大陆以外地区定向提供服务；如您从其他法域访问，应同时遵守当地法律。我们未主动向境外提供在境内收集的个人信息。</li>
+          <li><strong>独立条款与效力：</strong>本政策不排斥您根据法律享有的其他权利。若本政策某条被认定为无效或不可执行，不影响其余条款的效力；如本政策与法律强制性规定冲突，以法律规定为准。</li>
+          <li><strong>语言与解释：</strong>本政策以简体中文撰写。如有其他语言版本，仅为便于理解，冲突时以简体中文版本为准（法律另有要求除外）。</li>
+        </ul>
+      </section>
+
+      <section id="s12" aria-labelledby="h-s12">
+        <h2 id="h-s12">十二、定义与附表：数据清单</h2>
+        <h3>1. 定义</h3>
+        <ul>
+          <li><strong>个人信息：</strong>以电子或者其他方式记录的与已识别或者可识别的自然人有关的各种信息，不包括匿名化处理后的信息。</li>
+          <li><strong>匿名化：</strong>个人信息经过处理无法识别特定自然人且不能复原的过程。</li>
+          <li><strong>访客账号：</strong>本游戏为无需手机号 / 第三方登录即可游玩的用户自动生成的随机标识及其关联的昵称、战绩与会话。</li>
+          <li><strong>SHA-256：</strong>一种单向密码学哈希算法，服务端仅以摘要形式保存登录令牌。</li>
+        </ul>
+        <h3>2. 数据清单（与正文一致）</h3>
+        <div aria-label="按目的列出的信息类型">
+          <span class="tag">账号标识</span><span class="tag">昵称</span><span class="tag">令牌摘要</span><span class="tag">创建时间</span><span class="tag">对局选择与雷位（临时）</span><span class="tag">累计统计</span><span class="tag">最近 12 条战绩</span><span class="tag">已处理对局标识（最多 2000 个）</span><span class="tag">错误 / 访问日志（短期）</span><span class="tag">可选宿主昵称头像（仅本机）</span>
+        </div>
+        <p class="note">本清单为便于阅读的摘要，信息类别与用途以正文第一至七条为准。我们未在清单中列出的信息不会在未告知的情况下收集；如未来新增功能需收集，将更新本政策。</p>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>雷阶对决 隐私政策</strong> · v1.0 · 2026年12月17日更新并生效</p>
+      <p>运营者：静书工作室 · 联系邮箱：<a href="mailto:jingshugzs@163.com">jingshugzs@163.com</a></p>
+      <p>提示：游戏昵称会向对手展示，请勿在昵称中填写真实姓名、手机号、邮箱或其他个人信息。</p>
+    </footer>
+  </div>
+</body>
+</html>
